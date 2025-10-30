@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Clone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="netflix.png" type="image">
+   <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'netflix-red': '#E50914',
+              'netflix-black': '#141414',
+            },
+            fontFamily: {
+              sans: ['Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+            },
+          }
+        }
+      }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .no-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .no-scrollbar {
+                -ms-overflow-style: none;  /* IE and Edge */
+                scrollbar-width: none;  /* Firefox */
+            }
+        }
+    </style>
+
+</head>
+<body class="bg-netflix-black min-h-screen text-gray-100 font-sans">
+
+    <!-- Header -->
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-colors duration-500 px-4 md:px-12 lg:px-16 py-4 bg-gradient-to-b from-black/70 to-transparent">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-8">
+                <h1 class="text-netflix-red text-2xl md:text-3xl font-bold tracking-wider">NETFLIX</h1>
+                <nav class="hidden lg:block">
+                    <ul class="flex items-center space-x-4">
+                        <li><a href="#" class="text-sm transition-colors duration-300 hover:text-gray-300 font-bold text-white">Home</a></li>
+                        <li><a href="#" class="text-sm transition-colors duration-300 hover:text-gray-300 text-gray-400">TV Shows</a></li>
+                        <li><a href="#" class="text-sm transition-colors duration-300 hover:text-gray-300 text-gray-400">Movies</a></li>
+                        <li><a href="#" class="text-sm transition-colors duration-300 hover:text-gray-300 text-gray-400">New & Popular</a></li>
+                        <li><a href="#" class="text-sm transition-colors duration-300 hover:text-gray-300 text-gray-400">My List</a></li>
+                        <li><a href="#" class="text-sm transition-colors duration-300 hover:text-gray-300 text-gray-400">Browse by Languages</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="flex items-center space-x-4 md:space-x-6">
+                <button class="text-white hover:text-gray-300 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </button>
+                <span class="hidden md:inline text-white">Kids</span>
+                <button class="text-white hover:text-gray-300 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                    </svg>
+                </button>
+                <div class="flex items-center space-x-2 cursor-pointer">
+                    <img src="https://picsum.photos/seed/profile/32/32" alt="Profile" class="w-8 h-8 rounded" />
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <div class="relative h-[56.25vw] min-h-[400px] max-h-[800px] w-full">
+            <div class="absolute inset-0">
+                <img src="/image copy 2.png" alt="Hero background" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-netflix-black to-transparent"></div>
+            </div>
+            
+            <div class="absolute top-0 left-0 w-full h-full flex flex-col justify-center px-4 md:px-12 lg:px-16">
+                <div class="max-w-md lg:max-w-lg">
+                    <div class="flex items-center space-x-2">
+                        <svg width="21" height="38" viewBox="0 0 21 38" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-6 h-auto">
+                            <path d="M2.21045 37.8125V0.6875H8.78545L12.378 20.3125L12.5669 25.1875H12.7557L12.9446 20.3125L16.5371 0.6875H20.5926V37.8125H14.8551V10.125L14.6662 4.9375H14.4774L14.2885 10.125L10.3719 37.8125H7.03713L2.98167 10.125L2.7928 4.9375H2.60393L2.41506 10.125V37.8125H2.21045Z" fill="#DCDCDC"/>
+                        </svg>
+                        <p class="text-white tracking-[0.3em] text-lg font-semibold">SERIES</p>
+                    </div>
+                  
+                    <h2 class="text-5xl md:text-7xl font-thin font-serif tracking-wider my-4" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5)">
+                        Subroto<br><span class="ml-10">Story's</span>
+                    </h2>
+                  
+                    <div class="flex items-center space-x-3 my-4">
+                        <div class="flex items-center justify-center font-bold text-sm bg-gray-500 bg-opacity-60 rounded-sm p-1">
+                            <span class="text-yellow-400 border border-yellow-400 px-1 mr-1 text-xs">TOP</span>
+                            <span class="text-white text-base">10</span>
+                        </div>
+                        <p class="text-lg font-semibold">#1 in TV Shows Today</p>
+                    </div>
+
+                    <p class="text-sm md:text-base leading-relaxed my-4 line-clamp-3">
+                        Determined to protect a young patient who escaped a mysterious cult, a psychiatrist takes the girl in, putting her own family — and life — in danger.
+                    </p>
+
+                    <div class="flex items-center space-x-4 mt-6">
+                        <button class="flex items-center justify-center bg-white text-black font-bold rounded px-6 py-2 hover:bg-gray-200 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 mr-2">
+                                <path fill-rule="evenodd" d="M4.5 5.653c0-1.426 1.529-2.33 2.779-1.643l11.54 6.647c1.295.742 1.295 2.545 0 3.286L7.279 20.99c-1.25.717-2.779-.217-2.779-1.643V5.653z" clip-rule="evenodd" />
+                            </svg>
+                            <span>Play</span>
+                        </button>
+                        <button class="flex items-center justify-center bg-gray-500 bg-opacity-60 text-white font-bold rounded px-6 py-2 hover:bg-gray-600 hover:bg-opacity-50 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 mr-2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                            </svg>
+                            <span>More Info</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Content Rows -->
+        <div class="py-4 md:py-8 pl-4 md:pl-12 lg:pl-16 space-y-8 md:space-y-16">
+            <!-- Popular on Netflix -->
+            <section>
+                <h2 class="text-xl md:text-2xl font-bold mb-4">Popular on Netflix</h2>
+                <div class="flex overflow-x-auto overflow-y-hidden space-x-2 md:space-x-4 pb-4 no-scrollbar">
+                    <div class="flex-shrink-0 w-40 md:w-60 group cursor-pointer">
+                        <img src="https://picsum.photos/seed/locke/400/600" alt="Locke & Key" class="w-full h-auto rounded-md object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                    </div>
+                    <div class="flex-shrink-0 w-40 md:w-60 group cursor-pointer">
+                        <img src="https://picsum.photos/seed/jojo/400/600" alt="Jojo's Bizarre Adventure" class="w-full h-auto rounded-md object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                    </div>
+                    <div class="flex-shrink-0 w-40 md:w-60 group cursor-pointer">
+                        <img src="https://picsum.photos/seed/doctor/400/600" alt="The Good Doctor" class="w-full h-auto rounded-md object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                    </div>
+                    <div class="flex-shrink-0 w-40 md:w-60 group cursor-pointer">
+                        <img src="https://picsum.photos/seed/woodstock/400/600" alt="Trainwreck: Woodstock '99" class="w-full h-auto rounded-md object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                    </div>
+                    <div class="flex-shrink-0 w-40 md:w-60 group cursor-pointer">
+                        <img src="https://picsum.photos/seed/evil/400/600" alt="Resident Evil" class="w-full h-auto rounded-md object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                    </div>
+                    <div class="flex-shrink-0 w-40 md:w-60 group cursor-pointer">
+                        <img src="https://picsum.photos/seed/stranger/400/600" alt="Stranger Things" class="w-full h-auto rounded-md object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Trending Now -->
+            <section>
+                <h2 class="text-xl md:text-2xl font-bold mb-4">Trending Now</h2>
+                <div class="flex overflow-x-auto overflow-y-hidden space-x-2 md:space-x-4 pb-4 no-scrollbar">
+                     <div class="flex-shrink-0 w-40 md:w-60 group cursor-pointer">
+                        <img src="https://picsum.photos/seed/crown/400/600" alt="The Crown" class="w-full h-auto rounded-md object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                    </div>
+                    <div class="flex-shrink-0 w-40 md:w-60 group cursor-pointer">
+                        <img src="https://picsum.photos/seed/squid/400/600" alt="Squid Game" class="w-full h-auto rounded-md object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                    </div>
+                    <div class="flex-shrink-0 w-40 md:w-60 group cursor-pointer">
+                        <img src="https://picsum.photos/seed/bridgerton/400/600" alt="Bridgerton" class="w-full h-auto rounded-md object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                    </div>
+                    <div class="flex-shrink-0 w-40 md:w-60 group cursor-pointer">
+                        <img src="https://picsum.photos/seed/heist/400/600" alt="Money Heist" class="w-full h-auto rounded-md object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                    </div>
+                    <div class="flex-shrink-0 w-40 md:w-60 group cursor-pointer">
+                        <img src="https://picsum.photos/seed/ozark/400/600" alt="Ozark" class="w-full h-auto rounded-md object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                    </div>
+                    <div class="flex-shrink-0 w-40 md:w-60 group cursor-pointer">
+                        <img src="https://picsum.photos/seed/cobra/400/600" alt="Cobra Kai" class="w-full h-auto rounded-md object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                    </div>
+                </div>
+            </section>
+            
+        </div>
+    </main>
+
+    <script>
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                header.classList.add('bg-netflix-black');
+                header.classList.remove('bg-gradient-to-b', 'from-black/70', 'to-transparent');
+            } else {
+                header.classList.remove('bg-netflix-black');
+                header.classList.add('bg-gradient-to-b', 'from-black/70', 'to-transparent');
+            }
+        });
+    </script>
+</body>
+</html>
